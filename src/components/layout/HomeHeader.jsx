@@ -4,7 +4,7 @@ export const HomePageHeader = () => {
 			<div className="flex justify-between items-end">
 				<div>
 					<h1 to={"/"} className="app-header-title">
-						APA Cost Splitter
+						Breakout
 					</h1>
 				</div>
 			</div>
