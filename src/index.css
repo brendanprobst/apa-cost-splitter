@@ -93,9 +93,23 @@ p.subtle {
 .player-item .checkbox-label {
 	flex: 0.25;
 }
+/* Checkboxes: large box and a 48px minimum hit area around the label. */
+input[type="checkbox"] {
+	width: 28px;
+	height: 28px;
+	accent-color: #2c3e50;
+	cursor: pointer;
+}
+.checkbox-label,
+.player-checkbox-label {
+	min-width: 48px;
+	min-height: 48px;
+	align-items: center;
+	cursor: pointer;
+}
 .player-item .checkbox-label .checkbox-input {
-	width: 20px;
-	height: 20px;
+	width: 28px;
+	height: 28px;
 	cursor: pointer;
 }
 .player-name,
@@ -433,20 +447,6 @@ input[type="number"] {
 	margin-bottom: 10px;
 	border: 1px solid #ddd;
 	border-radius: 4px;
-}
-
-/* Cost form specific styles */
-.add-cost-form {
-	display: flex;
-	flex-direction: column;
-	justify-content: flex-start;
-	align-items: stretch;
-}
-.edit-cost-btn,
-.delete-cost-btn {
-	height: 30px !important;
-	display: flex;
-	justify-content: center;
 	font-size: 1.25rem;
 }
 
@@ -517,6 +517,20 @@ input[type="number"] {
 }
 .custom-select-option.is-placeholder {
 	color: #7f8c8d;
+}
+
+/* Cost form specific styles */
+.add-cost-form {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: stretch;
+}
+.edit-cost-btn,
+.delete-cost-btn {
+	height: 30px !important;
+	display: flex;
+	justify-content: center;
 	align-items: center;
 }
 .delete-cost-btn {
@@ -755,8 +769,8 @@ input[type="number"] {
 }
 
 .settings-toggle input[type="checkbox"] {
-	width: 18px;
-	height: 18px;
+	width: 28px;
+	height: 28px;
 	cursor: pointer;
 }
 
