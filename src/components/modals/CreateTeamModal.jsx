@@ -11,19 +11,19 @@ export const CreateTeamModal = ({ isOpen, setIsOpen }) => {
 			(player) => player.name.trim() !== ""
 		);
 		const playersNames = filteredPlayers.map((player) => player.name);
+		const rosterEntry = {
+			number: updatedTeam.number,
+			name: updatedTeam.name,
+			dayOfWeek: updatedTeam.dayOfWeek,
+			gameVersion: updatedTeam.gameVersion,
+			leagueType: updatedTeam.leagueType,
+			players: playersNames,
+		};
 
 		setAllTeams((prev) => {
 			// If prev is empty, create new array with just this team
 			if (!prev?.length) {
-				return [
-					{
-						number: updatedTeam.number,
-						name: updatedTeam.name,
-						dayOfWeek: updatedTeam.dayOfWeek,
-						gameVersion: updatedTeam.gameVersion,
-						players: playersNames,
-					},
-				];
+				return [rosterEntry];
 			}
 
 			// Otherwise update existing team or add as new
@@ -31,31 +31,11 @@ export const CreateTeamModal = ({ isOpen, setIsOpen }) => {
 				(team) => team.number === updatedTeam.number
 			);
 			if (existingTeam) {
-				return prev.map((team) => {
-					if (team.number === updatedTeam.number) {
-						return {
-							...team,
-							number: updatedTeam.number,
-							name: updatedTeam.name,
-							dayOfWeek: updatedTeam.dayOfWeek,
-							gameVersion: updatedTeam.gameVersion,
-							players: playersNames,
-						};
-					}
-					return team;
-				});
-			} else {
-				return [
-					...prev,
-					{
-						number: updatedTeam.number,
-						name: updatedTeam.name,
-						dayOfWeek: updatedTeam.dayOfWeek,
-						gameVersion: updatedTeam.gameVersion,
-						players: playersNames,
-					},
-				];
+				return prev.map((team) =>
+					team.number === updatedTeam.number ? { ...team, ...rosterEntry } : team
+				);
 			}
+			return [...prev, rosterEntry];
 		});
 		//updatePersistentTeamData(filteredPlayers, _teamName, _teamNumber);
 		setIsOpen(false);

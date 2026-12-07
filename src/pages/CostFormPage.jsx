@@ -27,6 +27,7 @@ export const CostFormPage = () => {
 			const teamNumberFromUrl = urlParams.get("teamNumber");
 			const dayOfWeekFromUrl = urlParams.get("dayOfWeek");
 			const gameVersionFromUrl = urlParams.get("gameVersion");
+			const leagueTypeFromUrl = urlParams.get("leagueType") || undefined;
 			const playersNamesFromUrl = urlParams.get("players")
 				? urlParams.get("players").split(",")
 				: [];
@@ -42,6 +43,7 @@ export const CostFormPage = () => {
 					number: teamNumberFromUrl,
 					dayOfWeek: dayOfWeekFromUrl,
 					gameVersion: gameVersionFromUrl,
+					leagueType: leagueTypeFromUrl,
 				});
 
 				if (playersNamesFromUrl.length > 0) {

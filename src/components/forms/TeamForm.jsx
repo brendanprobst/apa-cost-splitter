@@ -2,6 +2,11 @@ import PropTypes from "prop-types";
 import { useState } from "react";
 import { emptyPlayer } from "../../utils/constants/players/emptyPlayer";
 import { daysOfWeek } from "../../utils/constants/dates/daysOfWeek";
+import { LEAGUE_TYPES } from "../../utils/constants/leagues/leagueTypes";
+import { CustomSelect } from "../ui/CustomSelect";
+
+const GAME_VERSIONS = ["8-Ball", "9-Ball"];
+
 export const TeamForm = ({
 	team,
 	players,
@@ -13,6 +18,7 @@ export const TeamForm = ({
 	const [_teamNumber, _setTeamNumber] = useState(team.number || "");
 	const [_dayOfWeek, _setDayOfWeek] = useState(team.dayOfWeek || "");
 	const [_gameVersion, _setGameVersion] = useState(team.gameVersion || "");
+	const [_leagueType, _setLeagueType] = useState(team.leagueType || "");
 	const [_players, _setPlayers] = useState(players || []);
 	return (
 		<>
@@ -37,29 +43,33 @@ export const TeamForm = ({
 				</div>
 				<div className="form-group">
 					<label htmlFor="dayOfWeek">Day of Week:</label>
-					<select
-						onChange={(e) => {
-							_setDayOfWeek(e.target.value);
-						}}
-						value={_dayOfWeek}>
-						<option>Select Day of Week</option>
-						{daysOfWeek.map((day) => (
-							<option key={day}>{day}</option>
-						))}
-					</select>
+					<CustomSelect
+						id="dayOfWeek"
+						value={_dayOfWeek}
+						onChange={_setDayOfWeek}
+						options={daysOfWeek}
+						placeholder="Select Day of Week"
+					/>
 				</div>
 				<div className="form-group">
-					<label htmlFor="dayOfWeek">Ruleset:</label>
-					<select
-						onChange={(e) => {
-							_setGameVersion(e.target.value);
-						}}
-						value={_gameVersion}>
-						<option>Select Ruleset</option>
-						{["8-Ball", "9-Ball"].map((gameVersion) => (
-							<option key={gameVersion}>{gameVersion}</option>
-						))}
-					</select>
+					<label htmlFor="gameVersion">Ruleset:</label>
+					<CustomSelect
+						id="gameVersion"
+						value={_gameVersion}
+						onChange={_setGameVersion}
+						options={GAME_VERSIONS}
+						placeholder="Select Ruleset"
+					/>
+				</div>
+				<div className="form-group">
+					<label htmlFor="leagueType">League:</label>
+					<CustomSelect
+						id="leagueType"
+						value={_leagueType}
+						onChange={_setLeagueType}
+						options={LEAGUE_TYPES}
+						placeholder="Select League"
+					/>
 				</div>
 				<div className="form-group player-list">
 					<div className="flex justify-between items-end mb-4">
@@ -114,6 +124,7 @@ export const TeamForm = ({
 								number: _teamNumber,
 								dayOfWeek: _dayOfWeek,
 								gameVersion: _gameVersion,
+								leagueType: _leagueType,
 							};
 							console.log(updatedTeam);
 							onSuccess(updatedTeam, _players);
