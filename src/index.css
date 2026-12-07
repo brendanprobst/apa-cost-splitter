@@ -378,6 +378,18 @@ button.btn-link:hover {
 .modal-content p {
 	margin-bottom: 20px;
 }
+/* Stacked modal actions: same width, with space between. */
+.legacy-modal-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+.legacy-modal-actions button {
+	width: 100%;
+	min-height: 56px;
+	font-size: 1.125rem;
+	margin: 0;
+}
 
 .form-group {
 	margin-bottom: 20px;
