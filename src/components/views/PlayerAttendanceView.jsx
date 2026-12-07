@@ -1,5 +1,6 @@
 import { useCosts } from "../../providers/costs/useCosts";
 import { useTeam } from "../../providers/team/useTeam";
+import { CustomSelect } from "../ui/CustomSelect";
 
 export const PlayerAttendanceView = () => {
 	const { players, setPlayers } = useTeam();
@@ -54,29 +55,23 @@ export const PlayerAttendanceView = () => {
 				</div>
 			))}
 			<h3>League Dues</h3>
-			<select
-				onChange={(e) => assignPayerToCost(e.target.value, "League Dues")}
+			<CustomSelect
+				id="league-dues-payer"
+				onChange={(name) => assignPayerToCost(name, "League Dues")}
 				value={costs.find((cost) => cost.name === "League Dues")?.paidBy || ""}
-				className="payer-select">
-				<option value="">Who Paid the League Dues?</option>
-				{players?.map((player) => (
-					<option key={player.name} value={player.name}>
-						{player.name}
-					</option>
-				))}
-			</select>
+				options={(players ?? []).map((player) => player.name)}
+				placeholder="Who Paid the League Dues?"
+				className="payer-select"
+			/>
 			<h3>Table Fees</h3>
-			<select
-				onChange={(e) => assignPayerToCost(e.target.value, "Table Fees")}
+			<CustomSelect
+				id="table-fees-payer"
+				onChange={(name) => assignPayerToCost(name, "Table Fees")}
 				value={costs.find((cost) => cost.name === "Table Fees")?.paidBy || ""}
-				className="payer-select">
-				<option value="">Who Paid the Table Fees?</option>
-				{players?.map((player) => (
-					<option key={player.name} value={player.name}>
-						{player.name}
-					</option>
-				))}
-			</select>
+				options={(players ?? []).map((player) => player.name)}
+				placeholder="Who Paid the Table Fees?"
+				className="payer-select"
+			/>
 			<input
 				type="number"
 				placeholder="Table Fees Amount"

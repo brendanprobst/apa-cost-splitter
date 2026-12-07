@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 
 import { useTeam } from "../../providers/team/useTeam";
 import { emptyCost } from "../../utils/constants/costs/emptyCost";
+import { CustomSelect } from "../ui/CustomSelect";
 
 export const CostForm = ({ initialCost, setIsOpen, onSuccess, onError }) => {
 	const { players } = useTeam();
@@ -45,16 +46,14 @@ export const CostForm = ({ initialCost, setIsOpen, onSuccess, onError }) => {
 			<label htmlFor="cost-payer" className="cost-payer-label">
 				Paid By
 			</label>
-			<select
-				onChange={(e) => _setCost({ ..._cost, paidBy: e.target.value })}
-				className="cost-payer-select">
-				<option value="">Select Payer</option>
-				{players.map((player) => (
-					<option key={player.name} value={player.name}>
-						{player.name}
-					</option>
-				))}
-			</select>
+			<CustomSelect
+				id="cost-payer"
+				value={_cost.paidBy || ""}
+				onChange={(name) => _setCost({ ..._cost, paidBy: name })}
+				options={players.map((player) => player.name)}
+				placeholder="Select Payer"
+				className="cost-payer-select"
+			/>
 			<label htmlFor="cost-amount" className="cost-amount-label">
 				Cost Amount
 			</label>

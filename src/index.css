@@ -425,8 +425,7 @@ button.btn-link:hover {
 	background-color: #c0392b;
 }
 
-/* Select and input styles */
-select,
+/* Input styles. Font size stays at or above 16px so iOS doesn't zoom on focus. */
 input[type="text"],
 input[type="number"] {
 	width: 100%;
@@ -448,6 +447,76 @@ input[type="number"] {
 	height: 30px !important;
 	display: flex;
 	justify-content: center;
+	font-size: 1.25rem;
+}
+
+/* Custom select (see components/ui/CustomSelect.jsx). Large text and targets for touch and low vision. */
+.custom-select {
+	width: 100%;
+	margin-bottom: 10px;
+	font-size: 1.25rem;
+}
+.custom-select-trigger {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 56px;
+	padding: 12px 16px;
+	background-color: #fff;
+	color: #000;
+	border: 2px solid #34495e;
+	border-radius: 8px;
+	font-size: 1.25rem;
+	font-weight: normal;
+	text-align: left;
+	cursor: pointer;
+}
+.custom-select-trigger:focus-visible,
+.custom-select-option:focus-visible {
+	outline: 3px solid #3498db;
+	outline-offset: 2px;
+}
+.custom-select-placeholder {
+	color: #7f8c8d;
+}
+.custom-select-chevron {
+	font-size: 1.5rem;
+	line-height: 1;
+}
+.custom-select-list {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+	max-height: 45vh;
+	overflow-y: auto;
+	background-color: #fff;
+	border: 2px solid #34495e;
+	border-radius: 8px;
+}
+.custom-select-option {
+	display: flex;
+	align-items: center;
+	min-height: 56px;
+	padding: 12px 16px;
+	font-size: 1.25rem;
+	color: #000;
+	cursor: pointer;
+	border-bottom: 1px solid #ecf0f1;
+}
+.custom-select-option:last-child {
+	border-bottom: none;
+}
+.custom-select-option:hover {
+	background-color: #f4f6f7;
+}
+.custom-select-option.is-selected {
+	background-color: #d6eaf8;
+	font-weight: bold;
+}
+.custom-select-option.is-placeholder {
+	color: #7f8c8d;
 	align-items: center;
 }
 .delete-cost-btn {
