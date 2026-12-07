@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { useState } from "react";
 import { emptyPlayer } from "../../utils/constants/players/emptyPlayer";
 import { daysOfWeek } from "../../utils/constants/dates/daysOfWeek";
+import { LEAGUE_TYPES } from "../../utils/constants/leagues/leagueTypes";
 export const TeamForm = ({
 	team,
 	players,
@@ -13,6 +14,7 @@ export const TeamForm = ({
 	const [_teamNumber, _setTeamNumber] = useState(team.number || "");
 	const [_dayOfWeek, _setDayOfWeek] = useState(team.dayOfWeek || "");
 	const [_gameVersion, _setGameVersion] = useState(team.gameVersion || "");
+	const [_leagueType, _setLeagueType] = useState(team.leagueType || "");
 	const [_players, _setPlayers] = useState(players || []);
 	return (
 		<>
@@ -49,7 +51,7 @@ export const TeamForm = ({
 					</select>
 				</div>
 				<div className="form-group">
-					<label htmlFor="dayOfWeek">Ruleset:</label>
+					<label htmlFor="gameVersion">Ruleset:</label>
 					<select
 						onChange={(e) => {
 							_setGameVersion(e.target.value);
@@ -58,6 +60,22 @@ export const TeamForm = ({
 						<option>Select Ruleset</option>
 						{["8-Ball", "9-Ball"].map((gameVersion) => (
 							<option key={gameVersion}>{gameVersion}</option>
+						))}
+					</select>
+				</div>
+				<div className="form-group">
+					<label htmlFor="leagueType">League:</label>
+					<select
+						id="leagueType"
+						onChange={(e) => {
+							_setLeagueType(e.target.value);
+						}}
+						value={_leagueType}>
+						<option value="">Select League</option>
+						{LEAGUE_TYPES.map((leagueType) => (
+							<option key={leagueType} value={leagueType}>
+								{leagueType}
+							</option>
 						))}
 					</select>
 				</div>
@@ -114,6 +132,7 @@ export const TeamForm = ({
 								number: _teamNumber,
 								dayOfWeek: _dayOfWeek,
 								gameVersion: _gameVersion,
+								leagueType: _leagueType,
 							};
 							console.log(updatedTeam);
 							onSuccess(updatedTeam, _players);

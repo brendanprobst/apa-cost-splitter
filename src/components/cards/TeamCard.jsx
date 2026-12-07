@@ -17,7 +17,9 @@ export const TeamCard = ({ team, playersNames, isEditing }) => {
 				navigate(
 					`/team/?teamName=${team.name}&teamNumber=${team.number}&dayOfWeek=${
 						team.dayOfWeek
-					}&gameVersion=${team.gameVersion}&players=${playersNames.join(",")}`
+					}&gameVersion=${team.gameVersion}&leagueType=${
+						team.leagueType ?? ""
+					}&players=${playersNames.join(",")}`
 				);
 			}}>
 			<h2 className="text-2xl font-bold">{team.name}</h2>
@@ -25,6 +27,7 @@ export const TeamCard = ({ team, playersNames, isEditing }) => {
 				<p>Team #{team.number}</p>
 				<p>{team.dayOfWeek}</p>
 				<p>{team.gameVersion}</p>
+				{team.leagueType && <p>{team.leagueType}</p>}
 			</div>
 			{isEditing && (
 				<button

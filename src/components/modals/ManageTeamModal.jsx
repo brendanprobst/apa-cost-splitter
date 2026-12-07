@@ -8,20 +8,6 @@ import { pushStateToUrl } from "../../utils/functions/localStorage/pushStateToUr
 export const ManageTeamModal = ({ isOpen, setIsOpen }) => {
 	const { team, setTeam, players, setPlayers } = useTeam();
 	const { setAllTeams } = useApp();
-	// const [_teamName, _setTeamName] = useState("");
-	// const [_teamNumber, _setTeamNumber] = useState("");
-	// const [_dayOfWeek, _setDayOfWeek] = useState("");
-	// const [_gameVersion, _setGameVersion] = useState("");
-	// const [_players, _setPlayers] = useState([]);
-
-	// useEffect(() => {
-	// 	_setTeamName(team?.name);
-	// 	_setTeamNumber(team?.number);
-	// 	_setDayOfWeek(team?.dayOfWeek);
-	// 	_setGameVersion(team?.gameVersion);
-	// 	_setPlayers(players);
-	// 	// eslint-disable-next-line react-hooks/exhaustive-deps
-	// }, [isOpen]);
 
 	const handleSaveTeam = (updatedTeam, players) => {
 		console.log(updatedTeam, players);
@@ -34,27 +20,29 @@ export const ManageTeamModal = ({ isOpen, setIsOpen }) => {
 			updatedTeam.number,
 			updatedTeam.dayOfWeek,
 			updatedTeam.gameVersion,
-			filteredPlayers
+			filteredPlayers,
+			updatedTeam.leagueType
 		);
 		setTeam({
 			name: team.name,
 			number: updatedTeam.number,
 			dayOfWeek: updatedTeam.dayOfWeek,
 			gameVersion: updatedTeam.gameVersion,
+			leagueType: updatedTeam.leagueType,
 		});
 		setPlayers(filteredPlayers);
+		const rosterFields = {
+			name: updatedTeam.name,
+			number: updatedTeam.number,
+			dayOfWeek: updatedTeam.dayOfWeek,
+			gameVersion: updatedTeam.gameVersion,
+			leagueType: updatedTeam.leagueType,
+			players: playersNames,
+		};
 		setAllTeams((prev) => {
 			// If prev is empty, create new array with just this team
 			if (!prev?.length) {
-				return [
-					{
-						number: updatedTeam.number,
-						name: updatedTeam.name,
-						dayOfWeek: updatedTeam.dayOfWeek,
-						gameVersion: updatedTeam.gameVersion,
-						players: playersNames,
-					},
-				];
+				return [rosterFields];
 			}
 
 			// Otherwise update existing team or add as new
@@ -62,30 +50,11 @@ export const ManageTeamModal = ({ isOpen, setIsOpen }) => {
 				(team) => team.number === updatedTeam.number
 			);
 			if (existingTeam) {
-				return prev.map((team) => {
-					if (team.number === updatedTeam.number) {
-						return {
-							...team,
-							name: updatedTeam.name,
-							dayOfWeek: updatedTeam.dayOfWeek,
-							gameVersion: updatedTeam.gameVersion,
-							players: playersNames,
-						};
-					}
-					return team;
-				});
-			} else {
-				return [
-					...prev,
-					{
-						number: updatedTeam.teamNumber,
-						name: updatedTeam.name,
-						dayOfWeek: updatedTeam.dayOfWeek,
-						gameVersion: updatedTeam.gameVersion,
-						players: playersNames,
-					},
-				];
+				return prev.map((team) =>
+					team.number === updatedTeam.number ? { ...team, ...rosterFields } : team
+				);
 			}
+			return [...prev, rosterFields];
 		});
 		//updatePersistentTeamData(filteredPlayers, _teamName, _teamNumber);
 		setIsOpen(false);

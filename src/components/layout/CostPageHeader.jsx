@@ -81,6 +81,9 @@ export const CostPageHeader = () => {
 						<h2 className="team-name">
 							Team {team?.name ? team.name : "Not Found"}{" "}
 							<span className="team-number">{team?.number}</span>
+							{team?.leagueType && (
+								<span className="team-number"> {team.leagueType}</span>
+							)}
 						</h2>
 					</div>
 					<button
