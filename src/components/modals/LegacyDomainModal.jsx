@@ -60,16 +60,18 @@ export const LegacyDomainModal = () => {
 					now on.
 				</p>
 				<p>{summary}</p>
-				{hasData && (
-					<button className="success-btn" onClick={moveMyData}>
-						Move my data to Breakout
+				<div className="legacy-modal-actions">
+					{hasData && (
+						<button className="success-btn" onClick={moveMyData}>
+							Move my data to Breakout
+						</button>
+					)}
+					<button onClick={continueWithoutMoving}>
+						{hasData
+							? "Continue to Breakout without moving data"
+							: "Go to Breakout"}
 					</button>
-				)}
-				<button onClick={continueWithoutMoving}>
-					{hasData
-						? "Continue to Breakout without moving data"
-						: "Go to Breakout"}
-				</button>
+				</div>
 			</div>
 		</div>
 	);
