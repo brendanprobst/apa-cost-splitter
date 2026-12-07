@@ -8,6 +8,7 @@
 		"dev": "vite",
 		"build": "vite build",
 		"lint": "eslint .",
+		"test": "node --test",
 		"preview": "vite preview",
 		"push-S3": "aws s3 sync dist s3://pool-cost-splitter --delete",
 		"invalidate-cloudfront": "aws cloudfront create-invalidation --distribution-id E3CU4OIMXEKACY --paths '/*' > /dev/null 2>&1",
