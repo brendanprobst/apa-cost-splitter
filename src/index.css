@@ -378,6 +378,28 @@ button.btn-link:hover {
 .modal-content p {
 	margin-bottom: 20px;
 }
+/* Bookmark reminder shown after arriving on Breakout from the old address. */
+.bookmark-reminder {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 12px;
+	padding: 12px 16px;
+	background-color: #fef9e7;
+	border: 2px solid #f1c40f;
+	border-radius: 8px;
+	color: #000;
+}
+.bookmark-reminder p {
+	margin: 0;
+	font-size: 1.125rem;
+}
+.bookmark-reminder button {
+	min-height: 48px;
+	font-size: 1.125rem;
+	align-self: flex-end;
+}
+
 /* Stacked modal actions: same width, with space between. */
 .legacy-modal-actions {
 	display: flex;

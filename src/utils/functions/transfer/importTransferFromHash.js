@@ -51,5 +51,8 @@ export const describeTransferResult = (result) => {
 			"Breakout already had an active session, so the current-week data from the old site was not copied. Your saved teams were."
 		);
 	}
+	lines.push(
+		"Please update your bookmark: delete the old APA Cost Splitter bookmark and save breakout.brendanprobst.com instead."
+	);
 	return lines.join("\n\n");
 };
