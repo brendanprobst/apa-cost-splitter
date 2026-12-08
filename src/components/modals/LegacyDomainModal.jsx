@@ -3,6 +3,7 @@ import {
 	encodeTransferPayload,
 } from "../../utils/functions/transfer/transferData";
 import { NEW_APP_ORIGIN } from "../../utils/constants/hosts";
+import { markMigrated } from "../../utils/functions/transfer/migration";
 
 // Keep well under browser URL limits (roughly 2 MB) with room to spare.
 const MAX_TRANSFER_LENGTH = 1_000_000;
@@ -36,6 +37,8 @@ export const LegacyDomainModal = () => {
 			);
 			return;
 		}
+		// Remember the move on this origin, so future visits here go straight to Breakout.
+		markMigrated(localStorage);
 		// The fragment (#...) is never sent to the server, so the data stays out of logs.
 		window.location.assign(`${NEW_APP_ORIGIN}/#transfer=${encoded}`);
 	};
